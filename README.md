@@ -14,3 +14,10 @@ cat prjna691478_runs.tsv
 ```
 
 Step 2
+
+```
+mkdir -p fastq && cd fastq
+
+# Download FASTQ files from the fastq_ftp column (column 3) via HTTPS
+cut -f3 ../prjna691478_runs.tsv | tail -n +2 | tr ';' '\n' | grep -v '^$' | sed 's|^|https://|' | xargs -n 1 curl -O
+```
