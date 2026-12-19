@@ -7,7 +7,7 @@ Step 1
 mkdir -p data/raw/GSE164647 && cd data/raw/GSE164647
 
 # Fetch run accessions, sample titles, and direct FASTQ URLs for PRJNA691478
-curl -s "https://ebi.ac.uk" \
+curl -s "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA691478&result=read_run&fields=run_accession,sample_title,fastq_ftp&format=tsv" \
   > prjna691478_runs.tsv
 
 cat prjna691478_runs.tsv
